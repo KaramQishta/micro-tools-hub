@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Resizer | Micro Tools Hub</title>
+  <link rel="canonical" href="https://micro-tools-hub.pages.dev/resizer.html" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --surface: #f9fafb;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      background: var(--bg);
+    }
+    .nav {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 1.1rem;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--text); }
+    main {
+      max-width: 920px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 24px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="number"],
+    input[type="range"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+    }
+    input[type="range"] { padding: 4px 0; border: 0; background: transparent; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    button, a.btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary[aria-disabled="true"] {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .meta {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .preview-wrap {
+      margin-top: 24px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: var(--bg);
+      text-align: center;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: none;
+      margin: 0 auto;
+    }
+    .placeholder {
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 28px 12px;
+    }
+    .guide {
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+    .guide h2 { font-size: 1.25rem; margin: 0 0 10px; }
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">Micro Tools Hub</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="resizer.html">Image Resizer</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <span class="badge">Creator Tools</span>
+    <h1>Image Resizer</h1>
+    <p class="subtitle">Resize images locally inside your browser with instant preview. Files are never uploaded to a server.</p>
+
+    <section class="panel">
+      <div>
+        <label for="fileInput">Choose an image (PNG, JPEG, WebP)</label>
+        <input id="fileInput" type="file" accept="image/*" />
+      </div>
+
+      <div class="controls">
+        <div>
+          <label for="widthInput">Width (px)</label>
+          <input id="widthInput" type="number" min="1" max="8000" value="1080" />
+        </div>
+        <div>
+          <label for="heightInput">Height (px)</label>
+          <input id="heightInput" type="number" min="1" max="8000" value="1080" />
+        </div>
+        <div>
+          <label for="formatSelect">Output format</label>
+          <select id="formatSelect">
+            <option value="image/jpeg">JPEG (.jpg)</option>
+            <option value="image/png">PNG (.png)</option>
+            <option value="image/webp">WebP (.webp)</option>
+          </select>
+        </div>
+        <div>
+          <label for="qualityRange">Quality: <span id="qualityValue">90%</span></label>
+          <input id="qualityRange" type="range" min="10" max="100" value="90" />
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input id="keepRatio" type="checkbox" checked />
+        Lock aspect ratio
+      </label>
+
+      <div class="actions">
+        <button id="applyBtn" class="btn-primary" type="button">Apply Resize</button>
+        <a id="downloadBtn" class="btn btn-secondary" aria-disabled="true" download="resized-image.jpg">Download Image</a>
+      </div>
+
+      <div class="meta" id="metaInfo">
+        <span>Original: —</span>
+        <span>Output: —</span>
+      </div>
+
+      <div class="preview-wrap">
+        <div id="placeholder" class="placeholder">Select an image above to preview and resize it.</div>
+        <canvas id="canvas"></canvas>
+      </div>
+    </section>
+
+    <section class="guide">
+      <h2>How to Use</h2>
+      <p>Pick an image from your device, adjust the target width or height (with aspect ratio locked by default), choose JPEG, PNG, or WebP, click <strong>Apply Resize</strong>, and download the result.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Micro Tools Hub</span>
+      <div>
+        <a href="about.html">About</a> ·
+        <a href="privacy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const widthInput = document.getElementById('widthInput');
+    const heightInput = document.getElementById('heightInput');
+    const formatSelect = document.getElementById('formatSelect');
+    const qualityRange = document.getElementById('qualityRange');
+    const qualityValue = document.getElementById('qualityValue');
+    const keepRatio = document.getElementById('keepRatio');
+    const applyBtn = document.getElementById('applyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const canvas = document.getElementById('canvas');
+    const placeholder = document.getElementById('placeholder');
+    const metaInfo = document.getElementById('metaInfo');
+    const ctx = canvas.getContext('2d');
+
+    let loadedImg = null;
+    let aspectRatio = 1;
+    let originalSizeText = '—';
+
+    qualityRange.addEventListener('input', () => {
+      qualityValue.textContent = `${qualityRange.value}%`;
+    });
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          loadedImg = img;
+          aspectRatio = img.width / img.height;
+          originalSizeText = `${img.width} × ${img.height} px (${(file.size / 1024).toFixed(1)} KB)`;
+          widthInput.value = img.width;
+          heightInput.value = img.height;
+          renderResized();
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    widthInput.addEventListener('input', () => {
+      if (!loadedImg || !keepRatio.checked) return;
+      const w = Math.max(1, parseInt(widthInput.value, 10) || 1);
+      heightInput.value = Math.max(1, Math.round(w / aspectRatio));
+    });
+
+    heightInput.addEventListener('input', () => {
+      if (!loadedImg || !keepRatio.checked) return;
+      const h = Math.max(1, parseInt(heightInput.value, 10) || 1);
+      widthInput.value = Math.max(1, Math.round(h * aspectRatio));
+    });
+
+    applyBtn.addEventListener('click', () => {
+      if (!loadedImg) return;
+      renderResized();
+    });
+
+    formatSelect.addEventListener('change', () => {
+      if (loadedImg) renderResized();
+    });
+
+    function renderResized() {
+      const targetW = Math.max(1, Math.min(8000, parseInt(widthInput.value, 10) || 1));
+      const targetH = Math.max(1, Math.min(8000, parseInt(heightInput.value, 10) || 1));
+      const mime = formatSelect.value;
+      const quality = parseInt(qualityRange.value, 10) / 100;
+
+      canvas.width = targetW;
+      canvas.height = targetH;
+      ctx.clearRect(0, 0, targetW, targetH);
+      ctx.drawImage(loadedImg, 0, 0, targetW, targetH);
+
+      placeholder.style.display = 'none';
+      canvas.style.display = 'block';
+
+      const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+      const dataUrl = mime === 'image/png' ? canvas.toDataURL(mime) : canvas.toDataURL(mime, quality);
+
+      downloadBtn.href = dataUrl;
+      downloadBtn.download = `resized-${targetW}x${targetH}.${ext}`;
+      downloadBtn.removeAttribute('aria-disabled');
+
+      const approxBytes = Math.round((dataUrl.length - dataUrl.indexOf(',') - 1) * 0.75);
+      metaInfo.innerHTML = `
+        <span>Original: ${originalSizeText}</span>
+        <span>Output: ${targetW} × ${targetH} px (~${(approxBytes / 1024).toFixed(1)} KB)</span>
+      `;
+    }
+  </script>
+</body>
+</html>
