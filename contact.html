@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Micro Tools Hub</title>
+  <link rel="canonical" href="https://micro-tools-hub.pages.dev/contact.html" />
+  <style>
+    :root { --bg: #ffffff; --text: #111111; --muted: #4b5563; --border: #e5e7eb; --red: #dc2626; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; line-height: 1.65; }
+    header { border-bottom: 1px solid var(--border); padding: 16px 20px; }
+    .nav { max-width: 920px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; text-decoration: none; color: var(--text); font-size: 1.1rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; margin-left: 12px; }
+    main { max-width: 920px; margin: 36px auto; padding: 0 20px; }
+    h1 { font-size: 2rem; margin: 0 0 10px; }
+    form { display: grid; gap: 14px; max-width: 560px; margin-top: 20px; }
+    label { font-weight: 600; font-size: 0.95rem; }
+    input, textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+    button { background: var(--red); color: #fff; border: 0; padding: 12px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; width: fit-content; }
+    .note { margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+    footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 20px; color: var(--muted); font-size: 0.9rem; }
+    .footer-inner { max-width: 920px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+    footer a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">Micro Tools Hub</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Contact Us</h1>
+    <p>Have feedback, a bug report, or a tool request for Micro Tools Hub? Send a message below.</p>
+
+    <form id="contactForm">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required placeholder="Your name" />
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" />
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="How can we help?"></textarea>
+      </div>
+      <button type="submit">Prepare Email</button>
+    </form>
+    <p class="note" id="status">Because this site is static on Cloudflare Pages, submitting opens your mail client addressed to <strong>contact@micro-tools-hub.pages.dev</strong> (replace with your active inbox once configured).</p>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Micro Tools Hub</span>
+      <div>
+        <a href="about.html">About</a> ·
+        <a href="privacy.html">Privacy</a> ·
+        <a href="terms.html">Terms</a> ·
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value.trim());
+      const email = encodeURIComponent(document.getElementById('email').value.trim());
+      const msg = encodeURIComponent(document.getElementById('message').value.trim());
+      const body = encodeURIComponent(`From: ${decodeURIComponent(name)} (${decodeURIComponent(email)})\n\n${decodeURIComponent(msg)}`);
+      window.location.href = `mailto:contact@micro-tools-hub.pages.dev?subject=Micro%20Tools%20Hub%20Inquiry&body=${body}`;
+    });
+  </script>
+</body>
+</html>
