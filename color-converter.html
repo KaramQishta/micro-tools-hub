@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Converter (HEX / RGB / HSL) | Micro-Tools Hub</title>
+  <meta name="description" content="Convert color codes between HEX, RGB, and HSL with instant live preview." />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    header, footer { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 20px; }
+    footer { border-top: 1px solid #e2e8f0; border-bottom: none; text-align: center; font-size: 14px; }
+    nav a, footer a { margin: 0 8px; color: #0f172a; text-decoration: none; }
+    main { max-width: 680px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .box { height: 90px; border-radius: 10px; border: 1px solid #cbd5e1; margin: 14px 0; }
+    .field { margin: 10px 0; }
+    input[type="text"] { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="resizer.html">Resizer</a>
+      <a href="compressor.html">Compressor</a>
+      <a href="word-counter.html">Word Counter</a>
+      <a href="password-generator.html">Passwords</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Color Converter (HEX / RGB / HSL)</h1>
+    <input type="color" id="picker" value="#2563eb" />
+    <div class="box" id="box" style="background:#2563eb"></div>
+    <div class="field"><label>HEX</label><input type="text" id="hex" value="#2563eb" /></div>
+    <div class="field"><label>RGB</label><input type="text" id="rgb" readonly /></div>
+    <div class="field"><label>HSL</label><input type="text" id="hsl" readonly /></div>
+  </main>
+  <footer>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="contact.html">Contact</a>
+  </footer>
+  <script>
+    const picker = document.getElementById('picker');
+    const hexEl = document.getElementById('hex');
+    const rgbEl = document.getElementById('rgb');
+    const hslEl = document.getElementById('hsl');
+    const box = document.getElementById('box');
+
+    function syncFromHex(hex) {
+      const clean = hex.replace('#', '');
+      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      const fullHex = '#' + clean.toLowerCase();
+      picker.value = fullHex;
+      hexEl.value = fullHex;
+      box.style.background = fullHex;
+      rgbEl.value = `rgb(${r}, ${g}, ${b})`;
+
+      const rn = r / 255, gn = g / 255, bn = b / 255;
+      const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+        else if (max === gn) h = (bn - rn) / d + 2;
+        else h = (rn - gn) / d + 4;
+        h /= 6;
+      }
+      hslEl.value = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+    }
+
+    picker.addEventListener('input', () => syncFromHex(picker.value));
+    hexEl.addEventListener('input', () => syncFromHex(hexEl.value));
+    syncFromHex('#2563eb');
+  </script>
+</body>
+</html>
