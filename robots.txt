@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://micro-tools-hub.pages.dev/sitemap.xml
