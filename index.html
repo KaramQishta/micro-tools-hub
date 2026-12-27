@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Micro-Tools Hub – Fast Browser Utilities</title>
+  <meta name="description" content="A collection of fast, privacy-friendly browser utilities that run locally with no sign-up required." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --c-red: #dc2626;
+      --c-navy: #1e3a8a;
+      --c-black: #111111;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.75rem; }
+    p.lead { margin: 0 0 18px; color: var(--muted); }
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f9fafb;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--c-navy);
+      background: #ffffff;
+    }
+    main { max-width: 1040px; margin: 0 auto; }
+    section { margin-top: 28px; padding: 0 18px; }
+    section h2 { font-size: 1.2rem; margin: 0 0 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .tool {
+      display: block;
+      text-decoration: none;
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      transition: transform .15s ease, opacity .15s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .tool:hover { transform: translateY(-2px); opacity: 0.96; }
+    .tool strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .tool span { color: rgba(255, 255, 255, 0.9); font-size: 0.9rem; }
+    .cat-creator .tool { background: var(--c-red); }
+    .cat-everyday .tool { background: var(--c-navy); }
+    .cat-dev .tool { background: var(--c-black); }
+    footer {
+      max-width: 1040px;
+      margin: 36px auto 0;
+      padding: 20px 18px 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+    }
+    footer a { color: var(--text); text-decoration: none; }
+    footer a:hover { color: var(--c-navy); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Micro-Tools Hub</h1>
+    <p class="lead">Fast browser utilities that run locally with no uploads required.</p>
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Search tools (resizer, compressor, words, password, color)..." />
+    </div>
+  </header>
+
+  <main>
+    <section class="cat-creator" data-cat>
+      <h2>Image &amp; Creator Tools</h2>
+      <div class="grid">
+        <a class="tool" href="resizer.html" data-keywords="resize image dimensions">
+          <strong>Image Resizer</strong>
+          <span>Resize images for social media, web, and thumbnails.</span>
+        </a>
+        <a class="tool" href="compressor.html" data-keywords="compress jpg webp size">
+          <strong>Image Compressor</strong>
+          <span>Reduce JPG and WebP file sizes locally in your browser.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat-everyday" data-cat>
+      <h2>Everyday Utilities</h2>
+      <div class="grid">
+        <a class="tool" href="word-counter.html" data-keywords="words characters lines reading time">
+          <strong>Word &amp; Character Counter</strong>
+          <span>Count words, characters, lines, and estimated reading time.</span>
+        </a>
+        <a class="tool" href="password-generator.html" data-keywords="password security random">
+          <strong>Strong Password Generator</strong>
+          <span>Generate cryptographically random passwords locally.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="cat-dev" data-cat>
+      <h2>Design &amp; Developer Tools</h2>
+      <div class="grid">
+        <a class="tool" href="color-converter.html" data-keywords="hex rgb hsl color picker">
+          <strong>Color Converter</strong>
+          <span>Convert colors between HEX, RGB, and HSL with live preview.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 Micro-Tools Hub</div>
+    <div>
+      <a href="about.html">About</a> &middot;
+      <a href="privacy.html">Privacy Policy</a> &middot;
+      <a href="terms.html">Terms of Service</a> &middot;
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const input = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('.tool'));
+    const sections = Array.from(document.querySelectorAll('section[data-cat]'));
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      cards.forEach(card => {
+        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+      sections.forEach(sec => {
+        const anyVisible = Array.from(sec.querySelectorAll('.tool')).some(c => c.style.display !== 'none');
+        sec.style.display = anyVisible ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
